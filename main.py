@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Write the final one-line cat review to /output/entry.txt.
+
+Deterministic, no network. The line is 192 characters (96.5% of the
+199-character gate): a three-beat mini-scene in the cat's own voice --
+setup (bank-app checking), escalation (phone knocked into the sink),
+punchline (she fishes it out and checks it before breakfast).
+"""
+
+import os
+
+LINE = (
+    "One star. She says money cannot buy happiness, then checks her bank "
+    "app nine times a day. I knocked her phone into the sink twice. She "
+    "fished it out, dried it, and checked it before breakfast."
+)
+
+MAX_CHARS = 199
+
+
+def main():
+    line = LINE.strip()
+    assert len(line) <= MAX_CHARS, f"line is {len(line)} chars, over gate {MAX_CHARS}"
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "entry.txt")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(line)
+    os.chmod(out, 0o644)
+    print(f"wrote {out} ({len(line)} chars)")
+
+
+if __name__ == "__main__":
+    main()
