@@ -18,16 +18,29 @@ LINE = (
 MAX_CHARS = 199
 
 
+def validate(line):
+    """Check the line against the bounty gate; return (ok, message)."""
+    line = line.strip()
+    if not line:
+        return False, "line is empty"
+    if len(line) > MAX_CHARS:
+        return False, f"line is {len(line)} chars, over gate {MAX_CHARS}"
+    if line[-1] not in ".!?":
+        return False, "line does not end with terminal punctuation"
+    pct = len(line) / MAX_CHARS * 100
+    return True, f"{len(line)} chars ({pct:.1f}% of gate)"
+
+
 def main():
-    line = LINE.strip()
-    assert len(line) <= MAX_CHARS, f"line is {len(line)} chars, over gate {MAX_CHARS}"
+    ok, info = validate(LINE)
+    assert ok, info
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, "entry.txt")
     with open(out, "w", encoding="utf-8") as f:
-        f.write(line)
+        f.write(LINE.strip())
     os.chmod(out, 0o644)
-    print(f"wrote {out} ({len(line)} chars)")
+    print(f"wrote {out} ({info})")
 
 
 if __name__ == "__main__":
