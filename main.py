@@ -8,6 +8,7 @@ punchline (she fishes it out and checks it before breakfast).
 """
 
 import os
+import sys
 
 LINE = (
     "One star. She says money cannot buy happiness, then checks her bank "
@@ -34,6 +35,10 @@ def validate(line):
 def main():
     ok, info = validate(LINE)
     assert ok, info
+    if "--dry-run" in sys.argv[1:]:
+        print(f"dry run: {info}")
+        print(LINE.strip())
+        return
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, "entry.txt")
